@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CashKaro Contextual Reminder Prototype</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:#f5f6f8;color:#171717}
+.wrap{max-width:1100px;margin:0 auto;padding:28px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.brand{font-weight:800;font-size:24px;color:#e94f1d}.sub{color:#666;font-size:14px}
+.stage{display:flex;gap:28px;align-items:flex-start;justify-content:center;flex-wrap:wrap}
+.phone{width:300px;height:610px;background:#111;border-radius:36px;padding:10px;box-shadow:0 20px 50px rgba(0,0,0,.16)}
+.screen{height:100%;background:#fff;border-radius:28px;overflow:hidden;position:relative}
+.status{font-size:11px;padding:10px 16px 6px;color:#555}.appbar{background:#f05a24;color:white;padding:16px;font-weight:700}
+.content{padding:18px}.card{border:1px solid #e5e5e5;border-radius:16px;padding:16px;margin:12px 0}.cta{display:block;width:100%;border:0;border-radius:12px;background:#f05a24;color:white;padding:13px;font-weight:700;margin-top:14px;cursor:pointer}
+.secondary{background:#fff;color:#f05a24;border:1px solid #f05a24}.muted{color:#777;font-size:13px;line-height:1.5}.rate{font-size:25px;font-weight:800}.row{display:flex;justify-content:space-between;gap:10px}.toggle{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #eee}.switch{width:46px;height:26px;background:#f05a24;border-radius:20px;padding:3px}.knob{width:20px;height:20px;border-radius:50%;background:white;margin-left:20px}
+.caption{max-width:700px;margin:22px auto 0;text-align:center;color:#555;line-height:1.5}
+.controls{display:flex;gap:10px;justify-content:center;margin:22px 0;flex-wrap:wrap}.controls button{padding:10px 15px;border-radius:10px;border:1px solid #ddd;background:#fff;cursor:pointer}
+.badge{display:inline-block;padding:5px 8px;border-radius:8px;background:#fff1ea;color:#c43f0d;font-size:12px;font-weight:700}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><div><div class="brand">CashKaro</div><div class="sub">Contextual Shopping Reminder — interactive prototype</div></div><span class="badge">V1: rate-change first</span></div>
+<div class="controls">
+<button onclick="show(1)">1 · Notification</button><button onclick="show(2)">2 · Deep link</button><button onclick="show(3)">3 · Why this?</button><button onclick="show(4)">4 · Preferences</button>
+</div>
+<div class="stage">
+<div class="phone">
+<div class="screen">
+<div id="s1">
+<div class="status">9:41</div><div class="content">
+<div class="card"><b>CashKaro</b><p style="margin:8px 0">Your usual fashion store just increased cashback.</p><div class="muted">Cashback is higher today than your recent rate.</div><button class="cta" onclick="show(2)">Shop & Earn</button></div>
+</div></div>
+<div id="s2" class="hidden">
+<div class="appbar">Fashion · Cashback 12%</div><div class="content">
+<div class="badge">12% cashback</div><h2>Shop your usual brands</h2>
+<div class="card"><div class="rate">12%</div><div class="muted">Current cashback rate</div><hr><div class="muted">Why you're seeing this: cashback increased today.</div></div>
+<button class="cta">Continue to retailer</button><button class="cta secondary" onclick="show(3)">Why this reminder?</button>
+</div></div>
+<div id="s3" class="hidden">
+<div class="status">9:41</div><div class="content">
+<h2>Why am I seeing this?</h2><div class="card"><p>We noticed you shop from this category through CashKaro. This reminder was triggered because the cashback rate changed.</p><p class="muted">We cap shopping reminders at one per week.</p></div>
+<button class="cta" onclick="show(4)">Manage reminders</button>
+</div></div>
+<div id="s4" class="hidden">
+<div class="status">9:41</div><div class="content">
+<h2>Notification preferences</h2><p class="muted">Choose how often CashKaro can send shopping reminders.</p>
+<div class="toggle"><span>Fashion</span><div class="switch"><div class="knob"></div></div></div>
+<div class="toggle"><span>Electronics</span><div class="switch"><div class="knob"></div></div></div>
+<div class="toggle"><span>Maximum 1 reminder/week</span><div class="switch"><div class="knob"></div></div></div>
+<button class="cta">Save preferences</button>
+</div></div>
+</div></div>
+</div>
+<div class="caption">The key product decision is not “send more push.” It is to earn the notification with a concrete value event, deep-link into the relevant shopping surface, explain the trigger, and give the user control.</div>
+</div>
+<script>
+function show(n){for(let i=1;i<=4;i++)document.getElementById('s'+i).classList.toggle('hidden',i!==n)}
+</script>
+</body>
+</html>
